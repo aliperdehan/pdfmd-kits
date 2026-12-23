@@ -3,6 +3,8 @@
 Newest first. The repository is tagged `vX.Y.Z`; each kit's own version is `version:` in
 its `.kit` file. A new kit or mode, or a new front-matter key, is a minor bump of the
 repository; a fix is a patch; a changed meaning of an existing key is a major one.
+A heading is written `## vX.Y.Z — date`, and the subject of the commit that makes the
+version starts with it: `vX.Y.Z: what changed`.
 
 ## Unreleased
 
@@ -38,7 +40,7 @@ repository; a fix is a patch; a changed meaning of an existing key is a major on
   did nothing before pdfmd 3.32.30 and, once `header-includes` is honoured, swallowed the
   author names.
 
-## v0.1.0 (2026-11-03)
+## v0.1.0 — 2026-11-03
 
 First version. Ten kits, each with an example that builds in every mode (85 builds with
 lualatex, xelatex and Tectonic):
