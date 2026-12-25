@@ -4,7 +4,7 @@
     scripts/fetch-csl.py STYLE KIT [SAVE_AS]
 
 STYLE     the file in https://github.com/citation-style-language/styles (american-chemical-society, apa, ieee ...)
-KIT       the kit folder; the style is written to KIT/SAVE_AS (default STYLE.csl), unchanged
+KIT       the kit folder (templates/apa7 ...); the style is written to KIT/SAVE_AS (default STYLE.csl), unchanged
 SAVE_AS   the name to save it under
 
 Prints what THIRD_PARTY.md needs: the commit, the title, the date, the authors, the license and the SHA-256.

@@ -21,5 +21,5 @@ pdfmd paper --kit csl:harvard
 ```
 
 The styles are the unchanged files of the [CSL project](https://github.com/citation-style-language/styles), each pinned to the
-commit it was taken from (CC BY-SA 3.0; see `../THIRD_PARTY.md`). Another style is one file: copy it into this folder, add
-a mode to `csl.kit` and an entry to `SOURCES.yaml` (see `../docs/WRITING-A-KIT.md`).
+commit it was taken from (CC BY-SA 3.0; see `../../THIRD_PARTY.md`). Another style is one file: copy it into this folder, add
+a mode to `csl.kit` and an entry to `SOURCES.yaml` (see `../../docs/WRITING-A-KIT.md`).

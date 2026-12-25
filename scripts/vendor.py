@@ -3,7 +3,7 @@
 
     scripts/vendor.py [--prefer-archive] KIT ARCHIVE.zip TEXLIVE_DIR [TEXLIVE_DIR ...]
 
-KIT           the kit folder (apa7, achemso, ...)
+KIT           the kit folder (templates/apa7, templates/achemso, ...)
 ARCHIVE.zip   the package's complete distribution from CTAN (https://mirrors.ctan.org/macros/latex/contrib/NAME.zip)
 TEXLIVE_DIR   folder(s) of the installed form under texmf-dist/tex/latex (revtex, achemso ...); its files go to KIT/tex/
 

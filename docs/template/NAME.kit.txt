@@ -1,4 +1,4 @@
-# Copy this folder to NAME/, rename this file to NAME.kit, and fill it in. See ../WRITING-A-KIT.md.
+# Copy this folder to templates/NAME/, rename this file to NAME.kit, and fill it in. See ../WRITING-A-KIT.md.
 kit-format: 1
 name: NAME
 version: 0.1.0

@@ -42,8 +42,8 @@ is refused. Nothing else about the layout is fixed; `tex/` is this repository's 
 hold other kinds of parts (a Word reference document, CSS) when pdfmd learns to use them.
 
 A repository can hold **one kit at its root** (the shape of a package that has its own repository) or **many kits, one per
-folder** (this repository). `pdfmd --install kit:owner/repo` finds both: it looks at the root, then at every folder down to three
-levels, and a folder with a `.kit` or `NAME.kit` file is a kit. A kit's own sub-folders belong to it and are not searched.
+folder** (this repository, under `templates/`). `pdfmd --install kit:owner/repo` finds both: it looks at the root, then at
+every folder down to three levels, and a folder with a `.kit` or `NAME.kit` file is a kit. A kit's own sub-folders belong to it and are not searched.
 
 ## 2. Your first kit, in five minutes (a citation style)
 
@@ -77,7 +77,7 @@ pdfmd paper --kit ./my-style              # a path works without installing anyt
 ```
 
 `metadata:` of a mode is front matter that a document can override; `carry:` lists what travels when someone attaches a source or
-bundles a document. Several styles in one kit are several modes (see `csl/`).
+bundles a document. Several styles in one kit are several modes (see `templates/csl/`).
 
 ## 3. A kit for a LaTeX class
 
@@ -86,8 +86,8 @@ bundles a document. Several styles in one kit are several modes (see `csl/`).
 
    ```sh
    curl -L -o /tmp/pkg.zip https://mirrors.ctan.org/macros/latex/contrib/PKG.zip
-   scripts/vendor.py mykit /tmp/pkg.zip PKGDIR            # PKGDIR: the folder under texmf-dist/tex/latex
-   scripts/vendor.py --prefer-archive mykit /tmp/pkg.zip PKGDIR    # when TeX Live's copy is older than CTAN's
+   scripts/vendor.py templates/mykit /tmp/pkg.zip PKGDIR            # PKGDIR: the folder under texmf-dist/tex/latex
+   scripts/vendor.py --prefer-archive templates/mykit /tmp/pkg.zip PKGDIR    # when TeX Live's copy is older than CTAN's
    ```
 
    If the package needs `latex pkg.ins` to produce its `.cls`, take the files from TeX Live (the script does); never run code
@@ -230,7 +230,7 @@ title: ...
 ```
 
 ```sh
-scripts/check-examples.sh                  # every kit, every engine installed
+scripts/check-examples.sh                  # every kit under templates/, every engine installed
 scripts/check-examples.sh mykit            # one kit
 PDFMD="python3 ~/dev/py/pdfmd/pdfmd.py" scripts/check-examples.sh mykit     # a checkout of pdfmd
 ```
@@ -257,7 +257,7 @@ Vendoring a file means copying someone else's work, so say whose, keep their lic
   Fonts are the usual case; do not bundle them, name a font that TeX Live ships.
 - **Names are trademarks.** A kit is not affiliated with APA, ACS, IEEE, Elsevier, ACM or anyone else; say so.
 
-Declare every third-party file in `SOURCES.yaml` and let the scripts do the bookkeeping:
+Declare every third-party file in `SOURCES.yaml` and let the scripts do the bookkeeping (they read the kits under `templates/`):
 
 ```yaml
 - what: the apa7 class package, installed form
@@ -280,7 +280,7 @@ Declare every third-party file in `SOURCES.yaml` and let the scripts do the book
 ```
 
 ```sh
-scripts/fetch-csl.py apa mykit            # fetches a style pinned to the commit that last changed it and prints its credits
+scripts/fetch-csl.py apa templates/mykit  # fetches a style pinned to the commit that last changed it and prints its credits
 scripts/third-party.py                    # writes THIRD_PARTY.md and every kit's SHA256SUMS
 scripts/third-party.py --check            # fails if a vendored file changed, or a file in tex/ or a .csl has no entry
 ```

@@ -13,7 +13,7 @@ read -ra pdfmd_cmd <<<"${PDFMD:-pdfmd}"      # PDFMD="python3 ~/dev/py/pdfmd/pdf
 work=$(mktemp -d)
 trap 'rm -r "$work"' EXIT
 fail=0
-for example in "$root"/*/example/*.md; do
+for example in "$root"/templates/*/example/*.md; do
   [ -e "$example" ] || continue
   kit=$(basename "$(dirname "$(dirname "$example")")")
   [ -z "$only" ] || [ "$only" = "$kit" ] || continue

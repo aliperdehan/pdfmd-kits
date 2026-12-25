@@ -2,7 +2,7 @@
 
 `pdfmd paper --kit apa7` builds `paper.md` as an APA 7th edition paper: the apa7 class (title page, running head,
 double spacing, headings, a reference list on its own page) and `apa.csl` (in-text citations and references from a
-`.bib` file). Everything it needs is in this folder; see [`../THIRD_PARTY.md`](../THIRD_PARTY.md) for the sources.
+`.bib` file). Everything it needs is in this folder; see [`../../THIRD_PARTY.md`](../../THIRD_PARTY.md) for the sources.
 
 | Mode | Paper | Notes |
 |---|---|---|
@@ -62,6 +62,6 @@ appendix, and an appendix's figures stay in it, numbered A1, A2 ... A complete e
 ## Credits
 
 The apa7 class and its language files are by Daniel A. Weiss (LPPL 1.3c) and are kept here exactly as published; `apa.csl` is the
-CSL project's APA style (CC BY-SA 3.0, credits in the file and in [`../THIRD_PARTY.md`](../THIRD_PARTY.md)). `apa7.kit`,
+CSL project's APA style (CC BY-SA 3.0, credits in the file and in [`../../THIRD_PARTY.md`](../../THIRD_PARTY.md)). `apa7.kit`,
 `metadata.yaml` and `apa7.lua` were written for the class: they ask for it and call its documented commands, and hold none of its
 code. This kit is not affiliated with the American Psychological Association or with the class's author.

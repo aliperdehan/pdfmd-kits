@@ -18,16 +18,16 @@ kits were made so that anyone can use them, read them, and make their own: see [
 
 | Kit | For | Modes | Tested with |
 |---|---|---|---|
-| [`apa7`](apa7/) | APA 7th edition papers (apa7 class, APA style) | `stu`, `man`, `doc`, `jou` | lualatex, xelatex, Tectonic |
-| [`achemso`](achemso/) | American Chemical Society journals | `article`, `communication`, `letter`, `note`, `review` | lualatex, xelatex, Tectonic |
-| [`revtex`](revtex/) | APS and AIP journals (revtex4-2) | `prl`, `prb`, `pra`, `pre`, `jcp`, `preprint` | lualatex, xelatex, Tectonic |
-| [`elsarticle`](elsarticle/) | Elsevier journals | `preprint`, `numbered`, `review`, `3p`, `5p` | lualatex, xelatex, Tectonic |
-| [`ieeetran`](ieeetran/) | IEEE conference and journal papers | `conference`, `journal` | lualatex, xelatex, Tectonic |
-| [`acmart`](acmart/) | ACM papers | `sigconf`, `sigplan`, `manuscript` | lualatex, xelatex, Tectonic |
-| [`llncs`](llncs/) | Springer Lecture Notes in Computer Science | `proceedings`, `plain` | lualatex, xelatex, Tectonic |
-| [`mla`](mla/) | MLA-style papers | `paper` | lualatex, xelatex (not Tectonic, see its README) |
-| [`moderncv`](moderncv/) | curricula vitae | `casual`, `classic`, `banking`, `oldstyle`, `fancy`, `contemporary` | lualatex, xelatex (not Tectonic, see its README) |
-| [`csl`](csl/) | ten citation styles, nothing else: APA, MLA, Chicago (both), Harvard, Vancouver, Nature, IEEE, ACS, RSC | one per style | lualatex, Tectonic; any output format |
+| [`apa7`](templates/apa7/) | APA 7th edition papers (apa7 class, APA style) | `stu`, `man`, `doc`, `jou` | lualatex, xelatex, Tectonic |
+| [`achemso`](templates/achemso/) | American Chemical Society journals | `article`, `communication`, `letter`, `note`, `review` | lualatex, xelatex, Tectonic |
+| [`revtex`](templates/revtex/) | APS and AIP journals (revtex4-2) | `prl`, `prb`, `pra`, `pre`, `jcp`, `preprint` | lualatex, xelatex, Tectonic |
+| [`elsarticle`](templates/elsarticle/) | Elsevier journals | `preprint`, `numbered`, `review`, `3p`, `5p` | lualatex, xelatex, Tectonic |
+| [`ieeetran`](templates/ieeetran/) | IEEE conference and journal papers | `conference`, `journal` | lualatex, xelatex, Tectonic |
+| [`acmart`](templates/acmart/) | ACM papers | `sigconf`, `sigplan`, `manuscript` | lualatex, xelatex, Tectonic |
+| [`llncs`](templates/llncs/) | Springer Lecture Notes in Computer Science | `proceedings`, `plain` | lualatex, xelatex, Tectonic |
+| [`mla`](templates/mla/) | MLA-style papers | `paper` | lualatex, xelatex (not Tectonic, see its README) |
+| [`moderncv`](templates/moderncv/) | curricula vitae | `casual`, `classic`, `banking`, `oldstyle`, `fancy`, `contemporary` | lualatex, xelatex (not Tectonic, see its README) |
+| [`csl`](templates/csl/) | ten citation styles, nothing else: APA, MLA, Chicago (both), Harvard, Vancouver, Nature, IEEE, ACS, RSC | one per style | lualatex, Tectonic; any output format |
 
 "Tested" means the kit's `example/` builds in every mode with those engines (85 builds in all, `scripts/check-examples.sh`) and
 that the PDFs were looked at. pdflatex is not tested. Each kit's README lists its front-matter keys and its known limits.
@@ -44,11 +44,11 @@ pdfmd --install kit:aliperdehan/pdfmd-kits@v0.1.0#apa7      # one kit, at a tag
 pdfmd --kits                                      # what pdfmd can see now
 ```
 
-Without `--install`: clone the repository and name the folder once under `kits:` in `~/.config/pdfmd/config.yaml`
+Without `--install`: clone the repository and name its `templates/` folder once under `kits:` in `~/.config/pdfmd/config.yaml`
 (or in `pdfmd --setup`):
 
 ```yaml
-kits: [~/kits]
+kits: [~/kits/templates]
 ```
 
 `pdfmd --install kit:...` fetches a snapshot, looks for kits in its root and its folders, checks each and copies it whole; it
@@ -80,7 +80,8 @@ and `affiliation`, `affiliation`, `abstract`, `keywords`, `date`), and each kit 
 ## What is in the repository
 
 ```
-apa7/ achemso/ ...      one folder per kit: KIT.kit, metadata.yaml, KIT.lua, tex/ (the class), .csl files, example/, README.md
+templates/              the kits, one folder each (apa7/, achemso/ ...): KIT.kit, metadata.yaml, KIT.lua, tex/ (the class),
+                        .csl files, example/, README.md
 docs/WRITING-A-KIT.md   how to write a kit (and docs/template/ to start from)
 scripts/                check-examples.sh (build every example), vendor.py, fetch-csl.py, third-party.py (provenance)
 LICENSES/               the texts of the licenses of the files that are not the author's own
@@ -91,7 +92,7 @@ THIRD_PARTY.md          every third-party file: source, authors, license (writte
 
 The kits' own files (`*.kit`, `metadata.yaml`, `*.lua`, the READMEs, the examples, the scripts) are **MIT** (`LICENSE`). The files
 copied from elsewhere keep their own licenses and are listed in [`THIRD_PARTY.md`](THIRD_PARTY.md) with their source, their authors
-and the SHA-256 of each (`cd KIT && shasum -a 256 -c SHA256SUMS`):
+and the SHA-256 of each (`cd templates/KIT && shasum -a 256 -c SHA256SUMS`):
 
 - the LaTeX classes are **LPPL** (apa7, achemso, mla, moderncv, revtex 1.3c; elsarticle, IEEEtran, acmart 1.3 or later) and
   llncs is **CC BY 4.0**. They are kept exactly as upstream ships them, with the complete CTAN archive beside them, because LPPL

@@ -8,6 +8,13 @@ version starts with it: `vX.Y.Z: what changed`.
 
 ## Unreleased
 
+- The ten kits moved from the root of the repository into `templates/`; the kits
+  themselves are the same and keep their versions. Installing works as before, by name
+  (`pdfmd --install kit:apa7`) or all of them
+  (`pdfmd --install kit:aliperdehan/pdfmd-kits`), and so does installing again over an
+  older copy. A path into a clone changes: the entry under `kits:` in pdfmd's config is
+  now `~/kits/templates` instead of `~/kits`, and `--kit ~/kits/apa7` is
+  `--kit ~/kits/templates/apa7`. The scripts and the guide use the new folder.
 - apa7: `coverpage:` puts a cover page in front of the title page: `true` a plain one
   (title, authors, course, professor, due date), a file name that PDF's pages (pdfpages).
   It has no running head or page number and is not counted: the title page stays page 1,

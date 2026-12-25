@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Write THIRD_PARTY.md and the SHA256SUMS of every kit from the kits' SOURCES.yaml files, or check them.
 
-    scripts/third-party.py            write THIRD_PARTY.md and KIT/SHA256SUMS
+    scripts/third-party.py            write THIRD_PARTY.md and templates/KIT/SHA256SUMS
     scripts/third-party.py --check    verify the checksums and that no third-party file is undeclared (exit 1 if not)
 
-Each kit declares what it did not write in KIT/SOURCES.yaml, a list of entries:
+Each kit declares what it did not write in templates/KIT/SOURCES.yaml, a list of entries:
 
     - what: the apa7 class and its language files        # shown in the table
       files: [tex/apa7.cls, tex/config]                  # files or folders of the kit (a folder: every file under it)
@@ -66,7 +66,7 @@ def csl_facts(path: Path) -> dict[str, str]:
 
 
 def kits() -> list[Path]:
-    return sorted(p.parent for p in ROOT.glob("*/SOURCES.yaml"))
+    return sorted(p.parent for p in ROOT.glob("templates/*/SOURCES.yaml"))
 
 
 def cell(text: str) -> str:
@@ -82,8 +82,8 @@ def main(argv: list[str]) -> int:
         GENERATED_NOTE,
         "",
         "Every file in this repository that is not the author's own is listed here with where it comes from, who wrote it and the",
-        "license that lets it be copied. Nothing below was edited: each file is byte-identical to upstream, and `KIT/SHA256SUMS`",
-        "records the SHA-256 of every one (`cd KIT && shasum -a 256 -c SHA256SUMS`).",
+        "license that lets it be copied. Nothing below was edited: each file is byte-identical to upstream, and `templates/KIT/SHA256SUMS`",
+        "records the SHA-256 of every one (`cd templates/KIT && shasum -a 256 -c SHA256SUMS`).",
         "",
         "The author's own files (`*.kit`, `metadata.yaml`, `*.lua`, the README files, the examples, the scripts) are MIT, see",
         "`LICENSE`. The files below keep their own licenses; the texts are in `LICENSES/` (a package that allows \"LPPL 1.3 or later\"",
@@ -107,7 +107,7 @@ def main(argv: list[str]) -> int:
             files = expand(kit, entry.get("files", []), entry.get("except", []))
             covered.update(p.resolve() for p in files)
             sums += [f"{sha256(p)}  {p.relative_to(kit).as_posix()}" for p in files]
-            names = ", ".join(f"`{kit.name}/{n}`" for n in entry["files"])
+            names = ", ".join(f"`{kit.relative_to(ROOT).as_posix()}/{n}`" for n in entry["files"])
             what = entry["what"] + (f", {entry['version']}" if entry.get("version") else "")
             source = entry.get("from", "")
             authors, license_ = entry.get("authors", ""), entry.get("license", "")
